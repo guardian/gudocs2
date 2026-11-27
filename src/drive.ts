@@ -68,9 +68,9 @@ export function getDoc(fileId: string, auth: JWT): GaxiosPromise<string>  {
     }) as GaxiosPromise<string>
 }
 
-export async function getSheet(spreadsheetId: string, sheetName: string, auth: JWT, signal: AbortSignal): GaxiosPromise<sheets_v4.Schema$ValueRange> {
-    return await sheets.spreadsheets.values.get(
-        { auth, spreadsheetId, range: `'${sheetName}'!A:ZZ`, valueRenderOption: 'FORMATTED_VALUE' },
-        { signal },
-    )
-}
+ export async function getSheet(spreadsheetId: string, sheetName: string, auth: JWT, signal: AbortSignal): GaxiosPromise<sheets_v4.Schema$ValueRange> {
+     return await sheets.spreadsheets.values.get(
+         { auth, spreadsheetId, range: `'${sheetName}'!A:ZZ`, valueRenderOption: 'FORMATTED_VALUE' },
+         { signal },
+     )
+ }
