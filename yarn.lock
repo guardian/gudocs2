@@ -1058,10 +1058,10 @@
     js-tokens "^4.0.0"
     picocolors "^1.0.0"
 
-"@codegenie/serverless-express@^4.14.1":
-  version "4.14.1"
-  resolved "https://registry.yarnpkg.com/@codegenie/serverless-express/-/serverless-express-4.14.1.tgz#13d4570bc862d56cb5d53b7b818b6b1c9f57b432"
-  integrity sha512-B90/1OmA9mf9bEJnplLj7FGf+N2v2ikB68c/9W9uXmCa4ep/V00ymCiivwGLyeuzQRW33tcj4+KxZ2utfmu39Q==
+"@codegenie/serverless-express@^5.0.0":
+  version "5.0.0"
+  resolved "https://registry.yarnpkg.com/@codegenie/serverless-express/-/serverless-express-5.0.0.tgz#9ba19ac951f273cfae8cdc1e767c81b2faf44890"
+  integrity sha512-7+PvSBj4KmPC8PVFDoXZp2cwTr13YIgFsZT55uJhpt7Ml1hJ3IK1Xnw36hr6GYVzLDrEW26oBZt50jamfu6kkw==
 
 "@esbuild/aix-ppc64@0.20.2":
   version "0.20.2"
