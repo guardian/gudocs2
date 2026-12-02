@@ -40,7 +40,9 @@
 		"react": "^18.3.1",
 		"react-dom": "^18.3.1"
 	},
-	"resolutions": {},
+	"resolutions": {
+		"body-parser": "^2.4.0"
+	},
 	"scripts": {
 		"build": "yarn esbuild --bundle --platform=node --target=node24 --outfile=dist/index.js src/index.ts",
 		"lint": "eslint . --ext .js,.jsx,.ts,.tsx",
