@@ -23,7 +23,7 @@ export const createApp = async (): Promise<express.Application> => {
     const authMiddleWare = getAuthMiddleware(config.baseUrl) as RequestHandler<object, unknown, unknown, unknown> // Maybe can remove this cast at some point. See https://github.com/DefinitelyTyped/DefinitelyTyped/issues/50871
 
     server.get("/documents", authMiddleWare, (_, response) => {
-        readDocuments(config, undefined, undefined).then((r) => {
+        readDocuments(config).then((r) => {
             response.json(r);
         }).catch((err) => serverError(err, response))
     });
