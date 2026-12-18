@@ -72,14 +72,14 @@ export interface DocumentInfo {
 
 interface Response {
 	token: string | undefined;
-	dev: string | undefined;
+	dev: undefined;
 	state: State;
 	files: DocumentInfo[];
 }
 
 export async function renderDashboard(config: Config) {
 	const state = await getStateDb();
-	const r = await readDocuments(config, undefined, undefined);
+	const r = await readDocuments(config);
 	return renderToString(index(
 		style,
 		state.lastSaved.toISOString(),
@@ -90,9 +90,9 @@ export async function renderDashboard(config: Config) {
 	));
 }
 
-export async function readDocuments(config: Config, lastModified: number | undefined, dev: string | undefined): Promise<Response> {
+export async function readDocuments(config: Config): Promise<Response> {
 	const state = await getStateDb();
-	const filesResponse = await getAllGuFiles(lastModified)
+	const filesResponse = await getAllGuFiles()
 	const files = filesResponse.items.map((file) => {
 		return ({
 		domainPermissions: file.domainPermissions ?? "unknown",
@@ -111,7 +111,7 @@ export async function readDocuments(config: Config, lastModified: number | undef
 	})
 	return {
 		token: filesResponse.token,
-		dev,
+		dev: undefined,
 		state,
 		files
 	}

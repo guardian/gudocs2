@@ -69,13 +69,13 @@ interface PaginatedResult<T> {
     items: T[];
     token: string | undefined;
 }
-export async function getAllGuFiles(start?: number): Promise<PaginatedResult<FileJSON>> {
+export async function getAllGuFiles(): Promise<PaginatedResult<FileJSON>> {
     const results = await dynamo.query({
         TableName: DYNAMODB_TABLE,
         IndexName: "last-modified",
         ExpressionAttributeValues: {
             ':type': 'file',
-            ':lastModified': start ?? 0,
+            ':lastModified': 0,
         },
         ExpressionAttributeNames: {
             "#t": "type"
